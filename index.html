@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন! 🎉</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b185f 50%, #a12568 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInDown 1.2s ease;
+        }
+
+        .cake-icon {
+            font-size: 70px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin: 15px 0;
+            background: linear-gradient(to right, #ffdf6b, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .name-highlight {
+            font-size: 2.2rem;
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #f3e8ff;
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            padding: 14px 32px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-celebrate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.6);
+        }
+
+        .gallery-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ffdf6b;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 1rem;
+            color: #d8b4fe;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.1rem; }
+            .name-highlight { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <div class="container">
+        <div class="hero">
+            <div class="cake-icon">🎂</div>
+            <h1>শুভ জন্মদিন!</h1>
+            <div class="name-highlight">[এখানে নাম লিখুন] 🎉</div>
+            <p class="wish-text">
+                আজকের এই বিশেষ দিনে তোমার জীবনের প্রতিটি মুহূর্ত ভরে উঠুক অনাবিল আনন্দ, ভালোবাসা আর সাফল্যে। 
+                আগামী দিনগুলো হোক আরও সুন্দর, সুস্থ ও রঙিন। অনেক অনেক শুভকামনা রইল! ✨🎈
+            </p>
+            <button class="btn-celebrate" onclick="burstConfetti()">🎊 সেলিব্রেট করুন 🎊</button>
+        </div>
+
+        <h2 class="gallery-title">✨ সুন্দর কিছু মুহূর্ত ✨</h2>
+        <div class="gallery">
+            <div class="photo-card"><img src="IMG_6782f61a-6811-4c5a-8280-9c96bfdd35f3.jpg" alt="Memory 1"></div>
+            <div class="photo-card"><img src="IMG_9fc680ad-8a86-4fb2-ad0d-8275d56df2e0.jpg" alt="Memory 2"></div>
+            <div class="photo-card"><img src="IMG_8628ae0f-d19d-44c3-861c-7abed828c07c.jpg" alt="Memory 3"></div>
+            <div class="photo-card"><img src="IMG_99591c8e-50d9-4b9c-a503-3af906a7a38e.jpg" alt="Memory 4"></div>
+            <div class="photo-card"><img src="IMG_e2708aa9-4e43-4084-b159-fe11b10a1372.jpg" alt="Memory 5"></div>
+            <div class="photo-card"><img src="IMG_90fa1c50-8d96-4376-942b-e1757d91cfe6.jpg" alt="Memory 6"></div>
+        </div>
+
+        <div class="footer">
+            ভালোবাসা ও শুভেচ্ছাসহ ❤️
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let pieces = [];
+        const colors = ['#ff416c', '#ffd700', '#00f2fe', '#4facfe', '#ff7eb3', '#7afcff'];
+
+        function createPieces(count) {
+            for (let i = 0; i < count; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += 4;
+                if (p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+
+        function burstConfetti() {
+            createPieces(100);
+        }
+
+        createPieces(120);
+        updateConfetti();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+  </html>
+  
